@@ -12,12 +12,16 @@ namespace De
     public partial class ProductForm : Form
     {
         private List<Product> products;
+        public static ProductForm instance;
+        public static UserTable loginUser;
+        public static List<Order> order=new List<Order>();
         public ProductForm()
         {
             InitializeComponent();
-            using (User14dbDemoContext db=new User14dbDemoContext())
+            instance = this;
+            using (User14dbDemoContext db = new User14dbDemoContext())
             {
-                products=db.Products.ToList();
+                products = db.Products.ToList();
                 UpdateForm(products);
             }
         }
@@ -25,12 +29,28 @@ namespace De
         {
             panel1.Controls.Clear();
             int y = 0;
-            foreach(Product product in list)
+            foreach (Product product in list)
             {
-                ProductControl pc=new ProductControl(product,this);
+                ProductControl pc = new ProductControl(product, this);
                 pc.Top = y;
                 panel1.Controls.Add(pc);
                 y += pc.Height;
+            }
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+            Form1 form = new Form1();
+            form.Show();
+            this.Hide();
+        }
+
+        private void ProductForm_Activated(object sender, EventArgs e)
+        {
+            if (loginUser != null)
+            {
+                label1.Visible = false;
+                label2.Text = loginUser.FisstName + " " + loginUser.MidlleName + " " + loginUser.LastName;
             }
         }
     }

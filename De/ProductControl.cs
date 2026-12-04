@@ -13,7 +13,7 @@ namespace De
     {
         private Product product;
         private ProductForm productForm;
-        public ProductControl(Product _product,ProductForm _productForm)
+        public ProductControl(Product _product, ProductForm _productForm)
         {
             InitializeComponent();
             this.productForm = _productForm;
@@ -22,31 +22,60 @@ namespace De
             {
                 label1.Text = product.Facrory + " | " + product.TovarName;
                 label2.Text = product.Category;
-                using (User14dbDemoContext db=new User14dbDemoContext()) 
+                using (User14dbDemoContext db = new User14dbDemoContext())
                 {
-                    var tovars=db.Products.Join(db.Stocks,
+                    var tovars = db.Products.Join(db.Stocks,
                         u => u.TovarName,
                         c => c.TovarName,
                         (u, c) => new
                         {
-                            NameTovar=c.TovarName,
-                            Quantity=c.Quantity
+                            NameTovar = c.TovarName,
+                            Quantity = c.Quantity
                         });
-                    foreach(var p in tovars)
+                    foreach (var p in tovars)
                     {
-                        if(p.NameTovar==product.TovarName)
+                        if (p.NameTovar == product.TovarName)
                         {
+                            if (p.Quantity <= 3) this.BackColor = Color.Red;
                             label3.Text = p.Quantity.ToString();
                         }
                     }
                 }
                 label4.Text = product.Compound;
-                label5.Text=product.Price.ToString();
+                using (User14dbDemoContext db = new User14dbDemoContext())
+                {
+                    var tovars = db.Products.Join(db.Orders,
+                        u => u.TovarName,
+                        c => c.TovarName,
+                        (u, c) => new
+                        {
+                            NameTovar = c.TovarName,
+                            DateOrder = c.DateOrder
+                        });
+                    foreach (var p in tovars)
+                    {
+                        if (DateTime.Now.Month - p.DateOrder.Month > 1)
+                        {
+                            var price = product.Price * 0.75;
+                            label5.Text = product.ToString();
+                        }
+                        else label5.Text = product.Price.ToString();
+                    }
+                }
                 pictureBox1.Image = Image.FromFile(Environment.CurrentDirectory + @"\Images\" + product.Image);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void ProductControl_DoubleClick(object sender, EventArgs e)
+        {
+            if (ProductForm.loginUser != null)
+            {
+                FormOrder formOrder = new FormOrder(product);
+                formOrder.ShowDialog();
             }
         }
     }

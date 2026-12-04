@@ -16,9 +16,10 @@ namespace De
                 UserTable user = db.UserTables.FirstOrDefault(p=>p.Login==textBoxLogin.Text)!;
                 if (user != null)
                 {
-                    ProductForm productForm = new ProductForm();
-                    productForm.Show();
-                    this.Hide();
+                    ProductForm.loginUser = user;
+                    ProductForm.instance.Show();
+                    this.Close();
+
                 }
                 else MessageBox.Show("Пользователя с таким логином не существует!");
             }
