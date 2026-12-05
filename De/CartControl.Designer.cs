@@ -69,7 +69,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 16F);
-            label4.Location = new Point(464, 47);
+            label4.Location = new Point(553, 47);
             label4.Name = "label4";
             label4.Size = new Size(105, 45);
             label4.TabIndex = 3;
@@ -87,7 +87,7 @@
             // pictureBox2
             // 
             pictureBox2.Image = Properties.Resources.delete;
-            pictureBox2.Location = new Point(546, 106);
+            pictureBox2.Location = new Point(631, 106);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(29, 34);
             pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -106,7 +106,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "CartControl";
-            Size = new Size(586, 150);
+            Size = new Size(675, 150);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);

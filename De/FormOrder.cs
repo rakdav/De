@@ -67,6 +67,7 @@ namespace De
                 order.Number= max+1;
             }
             ProductForm.order.Add(order);
+            ProductForm.instance.UpdateCart();
             this.Close();
         }
     }

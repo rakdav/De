@@ -24,6 +24,7 @@ namespace De
                 products = db.Products.ToList();
                 UpdateForm(products);
             }
+            label3.Visible= false;
         }
         private void UpdateForm(List<Product> list)
         {
@@ -36,6 +37,11 @@ namespace De
                 panel1.Controls.Add(pc);
                 y += pc.Height;
             }
+        }
+        public void UpdateCart()
+        {
+            if(order.Count!=0) label3.Visible = true;
+            else label3.Visible = false;
         }
 
         private void label1_Click(object sender, EventArgs e)

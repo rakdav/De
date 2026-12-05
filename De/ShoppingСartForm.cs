@@ -37,6 +37,7 @@ namespace De
                 db.Orders.AddRange(ProductForm.order);
                 db.SaveChanges();
                 ProductForm.order.Clear();
+                MessageBox.Show("Заказ успешно создан!");
                 this.Close();
             }
         }

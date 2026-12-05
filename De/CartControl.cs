@@ -33,6 +33,7 @@ namespace De
         {
             ProductForm.order.Remove(_order);
             shoppingСartForm.UpdateForm();
+            ProductForm.instance.UpdateCart();
         }
     }
 }
