@@ -53,7 +53,7 @@ namespace De
             order.DateOrder = DateOnly.FromDateTime(DateTime.Now);
             order.Login = ProductForm.loginUser.Login;
             order.TovarName = _product.TovarName;
-            order.Size = int.Parse(comboBox1.SelectedText);
+            order.Size = int.Parse(comboBox1.SelectedItem.ToString()!);
             order.Quantity = int.Parse(textBox1.Text);
             using (User14dbDemoContext db = new User14dbDemoContext())
             {
@@ -66,6 +66,7 @@ namespace De
                 order.Number= max+1;
             }
             ProductForm.order.Add(order);
+            this.Close();
         }
     }
 }

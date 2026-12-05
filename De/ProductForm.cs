@@ -14,7 +14,7 @@ namespace De
         private List<Product> products;
         public static ProductForm instance;
         public static UserTable loginUser;
-        public static List<Order> order=new List<Order>();
+        public static List<Order> order = new List<Order>();
         public ProductForm()
         {
             InitializeComponent();
@@ -52,6 +52,12 @@ namespace De
                 label1.Visible = false;
                 label2.Text = loginUser.FisstName + " " + loginUser.MidlleName + " " + loginUser.LastName;
             }
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            ShoppingСartForm shoppingСartForm=new ShoppingСartForm();
+            shoppingСartForm.Show();
         }
     }
 }
