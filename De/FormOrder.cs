@@ -53,8 +53,9 @@ namespace De
             order.DateOrder = DateOnly.FromDateTime(DateTime.Now);
             order.Login = ProductForm.loginUser.Login;
             order.TovarName = _product.TovarName;
-            order.Size = int.Parse(comboBox1.SelectedItem.ToString()!);
+            order.Size = int.Parse(comboBox1.SelectedItem!.ToString()!);
             order.Quantity = int.Parse(textBox1.Text);
+            order.Price=_product.Price;
             using (User14dbDemoContext db = new User14dbDemoContext())
             {
                 List<Order> orders=db.Orders.ToList();
